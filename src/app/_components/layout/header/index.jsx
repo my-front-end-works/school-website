@@ -16,27 +16,34 @@ export default function Header() {
   };
 
   return (
-    <Container classname="w-full min-h-screen bg-[url('/header/banner.png')] bg-contain md:bg-center bg-no-repeat">
-      <header className="w-full min-h-screen flex flex-col gap-36 pt-15">
-        <nav>
+    <Container classname="w-full min-h-screen bg-[url('/header/banner.png')] bg-cover bg-center bg-no-repeat">
+      <header className="w-full min-h-screen flex flex-col gap-12 md:gap-36 pt-8 md:pt-15">
+        <nav className="w-full">
           <Navbar />
         </nav>
 
-        <section className="grid grid-cols-2 justify-center items-center">
-          <div className="w-full h-auto flex flex-col gap-10">
-            <p className="text-xl">Aqui, a educação parece algo divertido.</p>
+        <section className="w-full grid grid-cols-1 md:grid-cols-2 items-center gap-10">
+          {/* Conteúdo */}
+          <div className="w-full flex flex-col gap-6 md:gap-10">
+            <p className="text-lg md:text-xl">
+              Aqui, a educação parece algo divertido.
+            </p>
 
-            <h1 className="text-5xl">
+            <h1 className="text-3xl md:text-5xl">
               Cuidado, Brincadeira e Aprendizado Para os Pequenos
             </h1>
 
-            <p className="text-xl">
+            <p className="text-base md:text-xl">
               A Pequenos Exploradores oferece uma creche segura e acolhedora,
               com educadores atenciosos e aprendizado leve e divertido.
             </p>
 
-            <div className="flex flex-row justify-start items-center gap-5">
-              <button className="w-auto h-auto bg-green-600 hover:bg-green-700 hover:transition-transform hover:duration-200 rounded-full p-3">
+            {/* Botões */}
+            <div className="flex flex-wrap flex-row justify-start items-center gap-4">
+              <button
+                type="button"
+                className="bg-green-600 hover:bg-green-700 transition-colors rounded-full p-3 text-white"
+              >
                 Explore nossos programas
               </button>
 
@@ -46,7 +53,7 @@ export default function Header() {
                   onClick={toggleDropdown}
                   aria-expanded={isOpenDropdown}
                   aria-haspopup="true"
-                  className="w-auto h-auto bg-white text-black rounded-full p-3 flex flex-row justify-center items-center gap-2 hover:bg-gray-100"
+                  className="bg-white text-black rounded-full p-3 flex items-center gap-2 hover:bg-gray-100 transition-colors"
                 >
                   Entre em contato
                   <MdArrowDropDown
@@ -65,13 +72,16 @@ export default function Header() {
             </div>
           </div>
 
-          <div className="relative flex justify-center items-center">
+          {/* Imagem */}
+          <div className="hidden relative w-full md:flex justify-center items-center">
             <Image
               src="/header/crianças-banner.png"
               width={700}
               height={100}
               alt="Crianças brincando na creche Pequenos Exploradores"
               priority
+              className="w-full h-auto object-contain"
+              sizes="(max-width: 768px) 100vw, 50vw"
             />
           </div>
         </section>
