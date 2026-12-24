@@ -25,15 +25,15 @@ export default function Header() {
         <section className="w-full grid grid-cols-1 md:grid-cols-2 items-center gap-10">
           {/* Conteúdo */}
           <div className="w-full flex flex-col gap-6 md:gap-10">
-            <p className="text-lg md:text-xl">
+            <p className="text-lg md:text-2xl">
               Aqui, a educação parece algo divertido.
             </p>
 
-            <h1 className="text-3xl md:text-5xl">
+            <h1 className="text-3xl md:text-6xl">
               Cuidado, Brincadeira e Aprendizado Para os Pequenos
             </h1>
 
-            <p className="text-base md:text-xl">
+            <p className="text-base md:text-2xl">
               A Pequenos Exploradores oferece uma creche segura e acolhedora,
               com educadores atenciosos e aprendizado leve e divertido.
             </p>
