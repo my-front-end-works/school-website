@@ -1,10 +1,11 @@
-import { Inter } from "next/font/google";
 import "./globals.css";
 import Header from "./_components/layout/header";
 
-const inter = Inter({
-  variable: "--font-inter",
+import { Fredoka } from "next/font/google";
+
+const fredoka = Fredoka({
   subsets: ["latin"],
+  variable: "--font-fredoka",
 });
 
 export const metadata = {
@@ -14,10 +15,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html
-      lang="pt-BR"
-      className={`${inter.variable} h-full antialiased`}
-    >
+    <html lang="pt-BR" className={`${fredoka.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col font-sans">
         <Header />
         {children}
