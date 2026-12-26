@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { MdArrowDropDown } from "react-icons/md";
+import { SiPolestar } from "react-icons/si";
 
 import Container from "../../ui/global/container";
 import Navbar from "../nav";
@@ -16,7 +17,7 @@ export default function Header() {
   };
 
   return (
-    <Container classname="w-full min-h-screen bg-[url('/header/banner.png')] bg-cover bg-center bg-no-repeat">
+    <Container classname=" bg-[url('/header/banner.png')] bg-cover bg-center bg-no-repeat">
       <header className="w-full min-h-screen flex flex-col gap-12 md:gap-36 pt-8 md:pt-15">
         <nav className="w-full">
           <Navbar />
@@ -25,7 +26,10 @@ export default function Header() {
         <section className="w-full grid grid-cols-1 md:grid-cols-2 items-center gap-10">
           {/* Conteúdo */}
           <div className="w-full flex flex-col gap-6 md:gap-10">
-            <p className="text-lg md:text-2xl">
+            <p className="text-lg md:text-2xl flex flex-row items-center gap-2">
+              <span className="text-yellow-400">
+                <SiPolestar />
+              </span>
               Aqui, a educação parece algo divertido.
             </p>
 
@@ -42,7 +46,7 @@ export default function Header() {
             <div className="flex flex-wrap flex-row justify-start items-center gap-4">
               <button
                 type="button"
-                className="bg-green-600 hover:bg-green-700 transition-colors rounded-full p-3 text-white"
+                className="bg-green-600 hover:bg-green-700 transition-colors rounded-full p-3 text-white cursor-pointer"
               >
                 Explore nossos programas
               </button>
@@ -53,7 +57,7 @@ export default function Header() {
                   onClick={toggleDropdown}
                   aria-expanded={isOpenDropdown}
                   aria-haspopup="true"
-                  className="bg-white text-black rounded-full p-3 flex items-center gap-2 hover:bg-gray-100 transition-colors"
+                  className="bg-white text-black rounded-full p-3 flex items-center gap-2 hover:bg-gray-100 transition-colors cursor-pointer"
                 >
                   Entre em contato
                   <MdArrowDropDown
@@ -64,7 +68,7 @@ export default function Header() {
                 </button>
 
                 {isOpenDropdown && (
-                  <div className="absolute top-full left-0 mt-2 z-50">
+                  <div className="absolute top-full left-0 mt-2 z-50 cursor-pointer">
                     <Dropdown />
                   </div>
                 )}

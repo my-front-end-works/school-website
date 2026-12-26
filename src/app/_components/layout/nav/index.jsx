@@ -12,7 +12,7 @@ export default function Navbar() {
       <div className="hidden w-full h-auto md:flex flex-row gap-5 justify-end items-center">
         {options.map((value, index) => (
           <div key={index} className="w-auto h-auto flex flex-row gap-5">
-            <h1 className="text-2xl">{value.name}</h1>
+            <h1 className="text-2xl cursor-pointer">{value.name}</h1>
           </div>
         ))}
         <button className="bg-white rounded-full p-2 text-black hover:bg-transparent hover:text-white transition-colors duration-300">
